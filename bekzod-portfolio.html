@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bekzod Baratov — Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root {
+  --bg:#0d1117; --bg2:#161b22; --bg3:#21262d; --border:#30363d;
+  --text:#e6edf3; --muted:#7d8590; --green:#3fb950; --green2:#238636;
+  --blue:#58a6ff; --orange:#f0883e; --purple:#a5a0f5;
+  --mono:'JetBrains Mono',monospace; --sans:'Inter',system-ui,sans-serif;
+}
+body { font-family:var(--sans); background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; }
+::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-track{background:var(--bg)} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+nav { position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,17,23,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between; }
+.nav-logo { font-family:var(--mono);font-size:14px;color:var(--green);font-weight:500;text-decoration:none; }
+.nav-logo span { color:var(--muted); }
+.nav-links { display:flex;align-items:center;gap:6px; }
+.nav-links a { padding:6px 14px;font-size:13px;color:var(--muted);text-decoration:none;border-radius:6px;transition:color .15s,background .15s; }
+.nav-links a:hover { color:var(--text);background:var(--bg3); }
+.nav-status { display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--green); }
+.status-dot { width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(63,185,80,.2);animation:glow 2s ease infinite; }
+@keyframes glow { 0%,100%{box-shadow:0 0 0 3px rgba(63,185,80,.2)} 50%{box-shadow:0 0 0 6px rgba(63,185,80,.08)} }
+
+.hero { min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 40px 60px;max-width:860px;margin:0 auto; }
+.hero-term { font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:32px;display:flex;align-items:center;gap:8px; }
+.hero-term::before { content:'$';color:var(--green);font-weight:700; }
+.cursor-blink { display:inline-block;width:10px;height:18px;background:var(--green);margin-left:4px;animation:blink 1s step-end infinite;vertical-align:middle; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.hero-greeting { font-family:var(--mono);font-size:16px;color:var(--green);margin-bottom:16px; }
+.hero-name { font-size:clamp(40px,7vw,80px);font-weight:600;line-height:1.05;letter-spacing:-1px;margin-bottom:12px; }
+.hero-name .last { color:var(--blue); }
+.hero-title { font-size:clamp(20px,3.5vw,36px);font-weight:300;color:var(--muted);margin-bottom:28px;line-height:1.3; }
+.hero-title .hl { color:var(--purple);font-weight:400; }
+.hero-desc { font-size:16px;color:var(--muted);max-width:580px;line-height:1.75;margin-bottom:48px; }
+.hero-btns { display:flex;flex-wrap:wrap;gap:12px; }
+
+.btn-green { display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:var(--green2);border:1px solid #3fb950;color:#fff;font-size:14px;font-weight:500;border-radius:6px;text-decoration:none;transition:all .15s;cursor:pointer;font-family:var(--sans); }
+.btn-green:hover { background:#2ea043; }
+.btn-ghost { display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:transparent;border:1px solid var(--border);color:var(--text);font-size:14px;font-weight:400;border-radius:6px;text-decoration:none;transition:all .15s; }
+.btn-ghost:hover { background:var(--bg3);border-color:var(--muted); }
+
+.stats-bar { border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr); }
+.sbar-item { padding:28px 40px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:4px; }
+.sbar-item:last-child { border-right:none; }
+.sbar-n { font-family:var(--mono);font-size:28px;font-weight:700; }
+.sbar-n .accent { color:var(--green); }
+.sbar-l { font-size:12px;color:var(--muted);letter-spacing:.5px; }
+
+.section { max-width:1100px;margin:0 auto;padding:80px 40px; }
+.sec-head { display:flex;align-items:center;gap:16px;margin-bottom:48px; }
+.sec-head h2 { font-size:22px;font-weight:600;white-space:nowrap; }
+.sec-line { flex:1;height:1px;background:var(--border); }
+.sec-label { font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:2px;text-transform:uppercase;white-space:nowrap; }
+
+.about-grid { display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start; }
+.about-text p { font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:16px; }
+.about-text p strong { color:var(--text);font-weight:500; }
+.about-text p code { font-family:var(--mono);font-size:13px;background:var(--bg3);border:1px solid var(--border);padding:1px 6px;border-radius:4px;color:var(--orange); }
+
+.skills-block { display:flex;flex-direction:column;gap:20px; }
+.skill-row { display:flex;flex-direction:column;gap:8px; }
+.skill-head { display:flex;justify-content:space-between;font-size:13px; }
+.skill-name { font-family:var(--mono);color:var(--text); }
+.skill-pct { color:var(--muted);font-family:var(--mono);font-size:12px; }
+.skill-bar { height:4px;background:var(--bg3);border-radius:2px;overflow:hidden; }
+.skill-fill { height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green2),var(--green));width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1); }
+
+.stack-section { margin-top:48px; }
+.stack-section h3 { font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px; }
+.stack-groups { display:flex;flex-direction:column;gap:16px; }
+.stack-group { display:flex;align-items:flex-start;gap:12px; }
+.stack-group-label { font-family:var(--mono);font-size:11px;color:var(--muted);min-width:80px;padding-top:4px;flex-shrink:0; }
+.stack-tags { display:flex;flex-wrap:wrap;gap:6px; }
+.stag { font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:4px;border:1px solid var(--border);color:var(--muted);background:var(--bg3); }
+.stag.be { color:var(--blue);border-color:rgba(88,166,255,.25); }
+.stag.fe { color:var(--orange);border-color:rgba(240,136,62,.25); }
+.stag.db { color:var(--purple);border-color:rgba(165,160,245,.25); }
+.stag.tool { color:var(--green);border-color:rgba(63,185,80,.25); }
+
+.projects-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:16px; }
+.pcard { background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s,background .2s;position:relative;overflow:hidden; }
+.pcard::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green2),var(--blue));opacity:0;transition:opacity .2s; }
+.pcard:hover { border-color:var(--green);background:rgba(63,185,80,.04);transform:translateY(-2px); }
+.pcard:hover::before { opacity:1; }
+.pcard-top { display:flex;align-items:flex-start;justify-content:space-between;gap:12px; }
+.pcard-icon { width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid var(--border);background:var(--bg3); }
+.pcard-arrow { font-size:16px;color:var(--muted);transition:color .2s,transform .2s; }
+.pcard:hover .pcard-arrow { color:var(--green);transform:translate(2px,-2px); }
+.pcard-name { font-size:16px;font-weight:600;margin-bottom:4px;line-height:1.3; }
+.pcard-desc { font-size:13px;color:var(--muted);line-height:1.6; }
+.pcard-tags { display:flex;flex-wrap:wrap;gap:6px;margin-top:auto; }
+.ptag { font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid var(--border);color:var(--muted);transition:color .15s,border-color .15s; }
+.pcard:hover .ptag { color:var(--green);border-color:rgba(63,185,80,.4); }
+.pcard-url { font-family:var(--mono);font-size:11px;color:var(--blue);margin-top:4px;opacity:.7; }
+
+.contact-wrap { background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px; }
+.contact-left h3 { font-size:28px;font-weight:600;line-height:1.2;margin-bottom:12px; }
+.contact-left h3 span { color:var(--green); }
+.contact-left p { font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:32px; }
+.contact-links { display:flex;flex-direction:column;gap:12px; }
+.clink { display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--muted);font-size:13px;transition:all .15s; }
+.clink:hover { border-color:var(--green);color:var(--text);background:rgba(63,185,80,.06); }
+.clink-icon { font-size:16px;flex-shrink:0; }
+.clink-label { font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:1px; }
+.clink-val { font-size:13px;color:var(--text); }
+
+.contact-form { display:flex;flex-direction:column;gap:16px; }
+.field label { display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-family:var(--mono); }
+.field input,.field textarea,.field select { width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-family:var(--sans);font-size:14px;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;appearance:none; }
+.field input:focus,.field textarea:focus,.field select:focus { border-color:var(--green);box-shadow:0 0 0 3px rgba(63,185,80,.12); }
+.field textarea { resize:vertical;height:110px; }
+.field-row { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+
+footer { border-top:1px solid var(--border);padding:24px 40px;display:flex;align-items:center;justify-content:space-between; }
+.footer-left { font-family:var(--mono);font-size:12px;color:var(--muted); }
+.footer-left span { color:var(--green); }
+.footer-right { display:flex;gap:24px; }
+.footer-right a { font-size:12px;color:var(--muted);text-decoration:none;font-family:var(--mono);transition:color .15s; }
+.footer-right a:hover { color:var(--green); }
+
+.reveal { opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease; }
+.reveal.visible { opacity:1;transform:none; }
+
+#cv-modal { display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px; }
+#cv-modal.open { display:flex; }
+.cv-box { background:var(--bg2);border:1px solid var(--border);border-radius:16px;width:100%;max-width:660px;padding:40px;position:relative;max-height:90vh;overflow-y:auto; }
+.cv-close { position:absolute;top:16px;right:16px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .15s; }
+.cv-close:hover { color:var(--text);border-color:var(--muted); }
+.cv-section { margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border); }
+.cv-section:last-child { border-bottom:none;margin-bottom:0;padding-bottom:0; }
+.cv-label { font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px; }
+.cv-tags { display:flex;flex-wrap:wrap;gap:8px; }
+.cv-tag { font-family:var(--mono);font-size:12px;padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:4px; }
+.cv-tag.be{color:var(--blue)} .cv-tag.fe{color:var(--orange)} .cv-tag.db{color:var(--purple)} .cv-tag.tool{color:var(--green)}
+.cv-project { display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px; }
+.cv-project:last-child { margin-bottom:0; }
+.cv-dl { display:flex;gap:10px;margin-top:24px;flex-wrap:wrap; }
+
+@media(max-width:768px){
+  nav{padding:0 20px} .nav-status{display:none}
+  .hero{padding:90px 20px 48px}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .sbar-item{padding:20px 24px;border-bottom:1px solid var(--border)}
+  .section{padding:56px 20px}
+  .about-grid,.projects-grid,.contact-wrap{grid-template-columns:1fr}
+  .contact-wrap{padding:28px 20px;gap:32px}
+  .field-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:12px;padding:20px;text-align:center}
+  .footer-right{gap:16px;flex-wrap:wrap;justify-content:center}
+  .stack-group{flex-direction:column;gap:6px}
+  .stack-group-label{min-width:unset}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">bekzod<span>.dev</span></a>
+  <div class="nav-links">
+    <a href="#about">Haqida</a>
+    <a href="#projects">Loyihalar</a>
+    <a href="#contact">Aloqa</a>
+  </div>
+  <div class="nav-status"><div class="status-dot"></div>Ishga tayyor</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-term">whoami<span class="cursor-blink"></span></div>
+  <div class="hero-greeting">// Salom, men</div>
+  <h1 class="hero-name">Bekzod <span class="last">Baratov</span></h1>
+  <p class="hero-title">Full-Stack <span class="hl">Developer</span> &amp; Backend Engineer</p>
+  <p class="hero-desc">Foydalanuvchi uchun islaydigan veb-ilovalar yarataman — tezkor, responsive va clean kod bilan. Frontend va backend ikkovini ham chuqur bilaman: React'dan NestJS'gacha.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-green">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Loyihalarni ko'rish
+    </a>
+    <a href="https://github.com/bekzodbaratov454-stack" target="_blank" class="btn-ghost">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a href="https://t.me/bekzodstack" target="_blank" class="btn-ghost">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.932z"/></svg>
+      Telegram
+    </a>
+    <button class="btn-ghost" onclick="openCV()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      CV ko'rish
+    </button>
+  </div>
+</section>
+
+<div id="cv-modal">
+  <div class="cv-box">
+    <button class="cv-close" onclick="closeCV()">✕</button>
+
+    <div class="cv-section">
+      <div class="cv-label">// curriculum vitae</div>
+      <h2 style="font-size:28px;font-weight:600;color:var(--text);margin-bottom:4px;">Bekzod Baratov</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Full-Stack Developer · Backend Engineer</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="cv-tag tool">📧 bekzodbaratov454@gmail.com</span>
+        <span class="cv-tag tool">✈️ @bekzodstack</span>
+        <span class="cv-tag tool">🐙 github/bekzodbaratov454-stack</span>
+        <span class="cv-tag tool">📍 Toshkent, O'zbekiston</span>
+      </div>
+    </div>
+
+    <div class="cv-section">
+      <div class="cv-label">// haqida</div>
+      <p style="font-size:14px;color:var(--muted);line-height:1.75;">Full-Stack Developer — React, NestJS, Node.js va Express.js texnologiyalarida ilovalar yarataman. RESTful API dizayn, Docker containerization va real dunyo loyihalarda tajribam bor. Toza kod, tezkor sahifalar va maintainable arxitektura menga muhim.</p>
+    </div>
+
+    <div class="cv-section">
+      <div class="cv-label">// texnik ko'nikmalar</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:6px;">Backend</div>
+          <div class="cv-tags">
+            <span class="cv-tag be">Node.js</span><span class="cv-tag be">Express.js</span><span class="cv-tag be">NestJS</span><span class="cv-tag be">REST API</span><span class="cv-tag be">GraphQL</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:6px;">Frontend</div>
+          <div class="cv-tags">
+            <span class="cv-tag fe">React</span><span class="cv-tag fe">Next.js</span><span class="cv-tag fe">TypeScript</span><span class="cv-tag fe">JavaScript</span><span class="cv-tag fe">Tailwind CSS</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:6px;">Database / Cache</div>
+          <div class="cv-tags">
+            <span class="cv-tag db">MongoDB</span><span class="cv-tag db">PostgreSQL</span><span class="cv-tag db">MySQL</span><span class="cv-tag db">Redis</span><span class="cv-tag db">TypeORM</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:6px;">DevOps / Tools</div>
+          <div class="cv-tags">
+            <span class="cv-tag tool">Docker</span><span class="cv-tag tool">Git</span><span class="cv-tag tool">RabbitMQ</span><span class="cv-tag tool">Postman</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-section">
+      <div class="cv-label">// loyihalar</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="cv-project">
+          <div><div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;">The Facebook Clone</div><div style="font-size:12px;color:var(--muted);">React · Node.js · MongoDB</div></div>
+          <a href="https://thefacebook.onrender.com/" target="_blank" style="font-family:var(--mono);font-size:11px;color:var(--blue);text-decoration:none;white-space:nowrap;">onrender.com ↗</a>
+        </div>
+        <div class="cv-project">
+          <div><div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;">CosmosX</div><div style="font-size:12px;color:var(--muted);">React · API · CSS Animation</div></div>
+          <a href="https://cosmosx.onrender.com/" target="_blank" style="font-family:var(--mono);font-size:11px;color:var(--blue);text-decoration:none;white-space:nowrap;">onrender.com ↗</a>
+        </div>
+        <div class="cv-project">
+          <div><div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;">KFC UZ Admin Panel</div><div style="font-size:12px;color:var(--muted);">React · Dashboard · Vercel</div></div>
+          <a href="https://kfc-uz-admin.vercel.app/" target="_blank" style="font-family:var(--mono);font-size:11px;color:var(--blue);text-decoration:none;white-space:nowrap;">vercel.app ↗</a>
+        </div>
+        <div class="cv-project">
+          <div><div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;">Country Information</div><div style="font-size:12px;color:var(--muted);">React · REST Countries API · Vercel</div></div>
+          <a href="https://country-information-bekzod-ten.vercel.app/" target="_blank" style="font-family:var(--mono);font-size:11px;color:var(--blue);text-decoration:none;white-space:nowrap;">vercel.app ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-dl">
+      <a href="https://raw.githubusercontent.com/bekzodbaratov454-stack/CV/main/Bekzod_Baratov_CV.docx"
+         download="Bekzod_Baratov_CV.docx"
+         class="btn-green" style="flex:1;justify-content:center;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        CV yuklab olish
+      </a>
+      <a href="https://t.me/bekzodstack" target="_blank" class="btn-ghost" style="flex:1;justify-content:center;">
+        Telegram orqali so'rash
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="sbar-item"><div class="sbar-n"><span class="accent">2+</span></div><div class="sbar-l">Yillik tajriba</div></div>
+  <div class="sbar-item"><div class="sbar-n"><span class="accent">4</span></div><div class="sbar-l">Jonli loyiha</div></div>
+  <div class="sbar-item"><div class="sbar-n"><span class="accent">12+</span></div><div class="sbar-l">Texnologiya</div></div>
+  <div class="sbar-item"><div class="sbar-n"><span class="accent">∞</span></div><div class="sbar-l">Qiziqish</div></div>
+</div>
+
+<section class="section" id="about">
+  <div class="sec-head"><span class="sec-label">// haqida</span><div class="sec-line"></div><h2>Kimman</h2></div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Men <strong>Bekzod Baratov</strong> — Full-Stack va Backend developer. Frontend yozaman, lekin backend arxitekturasi — mening kuchli tomonim.</p>
+      <p><code>NestJS</code> va <code>Express.js</code> bilan modulli, scalable backend servislar qurishni yaxshi ko'raman. <code>Docker</code> va <code>Redis</code> bilan ishlash tajribam bor.</p>
+      <p>Hozirda freelance loyihalar qabul qilaman. Sayt, veb-ilova, API yoki bot — bog'laning.</p>
+      <div style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="https://t.me/bekzodstack" target="_blank" class="btn-ghost" style="padding:8px 16px;font-size:13px;">@bekzodstack</a>
+        <a href="mailto:bekzodbaratov454@gmail.com" class="btn-ghost" style="padding:8px 16px;font-size:13px;">Email</a>
+        <a href="https://www.linkedin.com/in/bekzod-baratov-283245383" target="_blank" class="btn-ghost" style="padding:8px 16px;font-size:13px;">LinkedIn</a>
+      </div>
+      <div class="stack-section">
+        <h3>// texnik stack</h3>
+        <div class="stack-groups">
+          <div class="stack-group"><span class="stack-group-label">Backend</span><div class="stack-tags"><span class="stag be">Node.js</span><span class="stag be">Express.js</span><span class="stag be">NestJS</span><span class="stag be">REST API</span><span class="stag be">GraphQL</span></div></div>
+          <div class="stack-group"><span class="stack-group-label">Frontend</span><div class="stack-tags"><span class="stag fe">React</span><span class="stag fe">Next.js</span><span class="stag fe">TypeScript</span><span class="stag fe">Tailwind</span></div></div>
+          <div class="stack-group"><span class="stack-group-label">DB / Cache</span><div class="stack-tags"><span class="stag db">MongoDB</span><span class="stag db">PostgreSQL</span><span class="stag db">MySQL</span><span class="stag db">Redis</span><span class="stag db">TypeORM</span></div></div>
+          <div class="stack-group"><span class="stack-group-label">DevOps</span><div class="stack-tags"><span class="stag tool">Docker</span><span class="stag tool">RabbitMQ</span><span class="stag tool">Git</span><span class="stag tool">Postman</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="skills-block">
+      <div class="skill-row"><div class="skill-head"><span class="skill-name">JavaScript / TypeScript</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-row"><div class="skill-head"><span class="skill-name">NestJS / Express.js</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-w="82"></div></div></div>
+      <div class="skill-row"><div class="skill-head"><span class="skill-name">React / Next.js</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-row"><div class="skill-head"><span class="skill-name">MongoDB / PostgreSQL</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+      <div class="skill-row"><div class="skill-head"><span class="skill-name">Docker / Redis</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-w="70"></div></div></div>
+      <div class="skill-row"><div class="skill-head"><span class="skill-name">CSS / Tailwind</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-w="88"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects" style="padding-top:0;">
+  <div class="sec-head"><span class="sec-label">// loyihalar</span><div class="sec-line"></div><h2>Ishlarim</h2></div>
+  <div class="projects-grid">
+    <a href="https://thefacebook.onrender.com/" target="_blank" class="pcard reveal">
+      <div class="pcard-top"><div class="pcard-icon"></div><span class="pcard-arrow">↗</span></div>
+      <div><div class="pcard-name">The Facebook Clone</div><div class="pcard-desc">Facebook interfeysini takrorlovchi to'liq funksional ijtimoiy tarmoq kloni.</div><div class="pcard-url">🔗 thefacebook.onrender.com</div></div>
+      <div class="pcard-tags"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">MongoDB</span><span class="ptag">REST API</span></div>
+    </a>
+    <a href="https://cosmosx.onrender.com/" target="_blank" class="pcard reveal">
+      <div class="pcard-top"><div class="pcard-icon"></div><span class="pcard-arrow">↗</span></div>
+      <div><div class="pcard-name">CosmosX</div><div class="pcard-desc">Koinot va astronomiyaga bag'ishlangan zamonaviy veb-ilova. Real vaqt ma'lumotlari.</div><div class="pcard-url">🔗 cosmosx.onrender.com</div></div>
+      <div class="pcard-tags"><span class="ptag">React</span><span class="ptag">API</span><span class="ptag">CSS Animation</span></div>
+    </a>
+    <a href="https://kfc-uz-admin.vercel.app/" target="_blank" class="pcard reveal">
+      <div class="pcard-top"><div class="pcard-icon"></div><span class="pcard-arrow">↗</span></div>
+      <div><div class="pcard-name">KFC UZ — Admin Panel</div><div class="pcard-desc">KFC O'zbekiston uchun admin boshqaruv paneli. Mahsulot va buyurtmalarni boshqarish.</div><div class="pcard-url">🔗 kfc-uz-admin.vercel.app</div></div>
+      <div class="pcard-tags"><span class="ptag">React</span><span class="ptag">Dashboard</span><span class="ptag">Vercel</span></div>
+    </a>
+    <a href="https://country-information-bekzod-ten.vercel.app/" target="_blank" class="pcard reveal">
+      <div class="pcard-top"><div class="pcard-icon"></div><span class="pcard-arrow">↗</span></div>
+      <div><div class="pcard-name">Country Info</div><div class="pcard-desc">Dunyoning barcha mamlakatlari haqida ma'lumot olish platformasi. Qidirish va filter.</div><div class="pcard-url">🔗 country-information-bekzod-ten.vercel.app</div></div>
+      <div class="pcard-tags"><span class="ptag">React</span><span class="ptag">REST Countries API</span><span class="ptag">Vercel</span></div>
+    </a>
+  </div>
+  <div style="margin-top:32px;padding:24px 28px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div style="font-size:15px;font-weight:500;margin-bottom:4px;">Boshqa loyihalarni ko'rmoqchimisiz?</div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--muted);">// GitHub profilimda yana ko'plab ochiq kodli ishlarim bor</div>
+    </div>
+    <a href="https://github.com/bekzodbaratov454-stack" target="_blank" class="btn-ghost" style="flex-shrink:0;white-space:nowrap;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub orqali ko'rish →
+    </a>
+  </div>
+</section>
+
+<section class="section" id="contact" style="padding-top:0;">
+  <div class="sec-head"><span class="sec-label">// aloqa</span><div class="sec-line"></div><h2>Bog'laning</h2></div>
+  <div class="contact-wrap reveal">
+    <div class="contact-left">
+      <h3>Loyiha <span>boshlaymizmi?</span></h3>
+      <p>Yangi loyiha, hamkorlik yoki shunchaki savol — xabar yuboring. Tez javob beraman.</p>
+      <div class="contact-links">
+        <a href="https://t.me/bekzodstack" target="_blank" class="clink"><span class="clink-icon">✈️</span><div><div class="clink-label">Telegram</div><div class="clink-val">@bekzodstack</div></div></a>
+        <a href="https://t.me/Bekzod_Help_Bot" target="_blank" class="clink"><span class="clink-icon">🤖</span><div><div class="clink-label">Telegram Bot</div><div class="clink-val">@Bekzod_Help_Bot</div></div></a>
+        <a href="mailto:bekzodbaratov454@gmail.com" class="clink"><span class="clink-icon">📧</span><div><div class="clink-label">Email</div><div class="clink-val">bekzodbaratov454@gmail.com</div></div></a>
+        <a href="https://github.com/bekzodbaratov454-stack" target="_blank" class="clink"><span class="clink-icon">🐙</span><div><div class="clink-label">GitHub</div><div class="clink-val">bekzodbaratov454-stack</div></div></a>
+        <a href="https://www.linkedin.com/in/bekzod-baratov-283245383" target="_blank" class="clink"><span class="clink-icon">💼</span><div><div class="clink-label">LinkedIn</div><div class="clink-val">Bekzod Baratov</div></div></a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="field-row">
+        <div class="field"><label>Ismingiz</label><input type="text" placeholder="Ali Valiyev"></div>
+        <div class="field"><label>Email</label><input type="email" placeholder="ali@example.com"></div>
+      </div>
+      <div class="field">
+        <label>Nima kerak?</label>
+        <select><option value="">Tanlang</option><option>Veb-sayt</option><option>Veb-ilova (NestJS / Express backend)</option><option>Telegram bot</option><option>Admin panel</option><option>REST API</option><option>Boshqa</option></select>
+      </div>
+      <div class="field"><label>Xabar</label><textarea placeholder="Loyiha haqida qisqacha..."></textarea></div>
+      <button class="btn-green" onclick="handleSend(this)" style="width:100%;justify-content:center;padding:12px;">Yuborish →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left"><span>bekzod.dev</span></div>
+  <div class="footer-right">
+    <a href="https://github.com/bekzodbaratov454-stack" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/bekzod-baratov-283245383" target="_blank">LinkedIn</a>
+    <a href="https://t.me/bekzodstack" target="_blank">Telegram</a>
+    <a href="mailto:bekzodbaratov454@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);} });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach(bar=>{bar.style.width=bar.dataset.w+'%';});
+      skillObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.about-grid').forEach(el=>skillObs.observe(el));
+
+function openCV(){document.getElementById('cv-modal').classList.add('open');document.body.style.overflow='hidden';}
+function closeCV(){document.getElementById('cv-modal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('cv-modal').addEventListener('click',function(e){if(e.target===this)closeCV();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCV();});
+
+function handleSend(btn){
+  const orig=btn.textContent;
+  btn.textContent='✓ Yuborildi';btn.style.background='#1a7f37';btn.disabled=true;
+  setTimeout(()=>{btn.textContent=orig;btn.style.background='';btn.disabled=false;},3000);
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
